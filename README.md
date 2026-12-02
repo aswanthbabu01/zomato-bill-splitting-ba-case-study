@@ -2,8 +2,7 @@
 
 An independent **Business Analyst concept proposal** designing an in-app, post-checkout bill-splitting workflow for **Zomato Group Ordering**—built around India's post-October 2025 NPCI UPI regulatory rules, exact integer-paise calculation logic, edge-case handling, Given/When/Then user stories, and pilot KPIs.
 
-* **[Read the Full 7-Page Case Study (PDF)](Zomato_Bill_Splitting_Case_Study.pdf)**
-* **[Read the 1-Page Executive Summary (PDF)](Project%201%20Summary%20-%20Zomato%20Post-Checkout%20Bill%20Splitting.pdf)**
+**[Read the Full 7-Page Case Study (PDF)](Zomato_Bill_Splitting_Case_Study.pdf)**
 
 > *Disclaimer: Independent portfolio concept proposal based on publicly available secondary research and direct in-app observation (December 2026). Not affiliated with or endorsed by Zomato or Eternal Ltd.*
 
