@@ -6,12 +6,21 @@ An independent **Business Analyst concept proposal** for adding in-app, post-che
 
 > **Disclaimer:** This is an independent portfolio concept proposal based on publicly available secondary research and direct in-app observation (December 2026). It isn't affiliated with or endorsed by Zomato or Eternal Ltd., and no internal Zomato data or primary user research was used.
 
-## Key Findings & Recommended Solution
+## Business Problem
 
-* **Observed Product Gap:** Zomato's Group Ordering lets up to **50 friends or colleagues** add dishes to a shared cart, yet only the host can check out and pay. Even though Eternal's sister app **District by Zomato** launched Splitpay for dine-in bills in June 2026, delivery hosts still have to do manual maths on items, taxes, fees, and coupons and chase everyone over WhatsApp, creating **"host hesitation."**
-* **Recommendation 1 (Post-Checkout Push-Based UPI Intent):** Keep checkout single-payer so restaurant confirmation isn't delayed, then let the host trigger a split immediately after payment. Because **NPCI discontinued UPI P2P collect requests from 1 October 2025**, use push-based **UPI Intent** (opening GPay, PhonePe, or Paytm with the host's verified VPA, exact amount, and order note pre-filled). That stays compliant and avoids escrow overhead.
-* **Recommendation 2 (2-Step Settlement Tracker):** Because P2P UPI settles bank-to-bank outside Zomato, pair UPI Intent with a 2-step tracker: participants tap **"I've Paid"** (`Pending` -> `Awaiting Confirmation`), and the host taps **"Confirm"** (`Paid`), **"Not Received"** (`Rejected`, prompting a retry), or **"Mark as Paid"** for cash or direct transfers.
-* **Recommendation 3 (Zero-Variance Integer-Paise Engine & Pilot Rollout):** Run all split maths in integer paise (handling shared dishes, the **Treat Rule** for unchecked guests, optional host fee coverage, an iterative **₹0 coupon floor**, and host-absorbed `₹0.01-₹0.02` rounding remainders), then validate core assumptions via a single-city A/B pilot tracking Feature Adoption, 72-Hour Settlement Completion, 30-Day Repeat Group Orders, and Rejected Payment Rate.
+Zomato's Group Ordering lets a host share a cart link with up to **50 friends or colleagues** so everyone can add their own dishes, yet only the host can check out and pay for the entire bill. Without a native way to split delivery bills after checkout, hosts end up doing manual maths on items, GST, fees, and promo discounts and chasing everyone over WhatsApp and UPI, which creates **"host hesitation"** on larger office lunches and gatherings.
+
+## Key Findings & Constraints
+
+* **Delivery Product Gap:** Eternal's sister app **District by Zomato** launched Splitpay for dine-in bills in June 2026, showing clear interest in group bill splitting, yet Zomato delivery Group Ordering still has no built-in split flow.
+* **NPCI Regulatory Constraint:** Effective **1 October 2025**, NPCI discontinued UPI P2P collect (pull) requests to curb payment fraud, so Zomato can't trigger pull-based payment requests on a host's behalf.
+* **Checkout & Compliance Trade-Off:** Pre-checkout splitting risks delaying restaurant confirmation while waiting on slow payers, and holding user funds inside Zomato triggers escrow and payment-aggregator overhead.
+
+## Recommended Solution
+
+1. **Post-Checkout Push-Based UPI Intent:** Keep checkout single-payer, then show a **"Split Bill with Group"** option right after payment. Tapping **"Pay Now"** opens GPay, PhonePe, or Paytm via UPI Intent with the host's verified UPI ID (VPA), exact amount, and order note pre-filled.
+2. **2-Step Settlement Tracker:** Because P2P UPI settles directly between bank accounts, participants tap **"I've Paid"** (`Pending` -> `Awaiting Confirmation`), and the host checks their bank app and taps **"Confirm"** (`Paid`), **"Not Received"** (`Rejected`, prompting a retry), or **"Mark as Paid"** for cash or direct transfers.
+3. **Exact Integer-Paise Engine & Pilot Validation:** Run all split maths in integer paise (covering shared dishes, the **Treat Rule** for unchecked guests, optional host fee absorption, an iterative **₹0 coupon floor**, and host-absorbed `₹0.01-₹0.02` rounding remainders), then validate assumptions in a single-city A/B pilot tracking Feature Adoption, 72-Hour Settlement Completion, 30-Day Repeat Group Orders, and Rejected Payment Rate.
 
 ## Two-Screen Wireframe
 
